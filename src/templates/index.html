@@ -3,8 +3,14 @@
 <html>
     <head>
         <title>Meteo Go</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
     <body>
-
+        <div class="top_bar">
+            <img class="top_bar_logo" src="{{ url_for('static', filename='img/MeteoGo_without_back.png') }}">
+        </div>
     </body>
 </html>
