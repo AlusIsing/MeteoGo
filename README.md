@@ -1,2 +1,15 @@
 # MeteoGo
-一款隨便亂做的天氣預報網站
+一款應該有很認真做的天氣預報網站
+
+# 技術規格
+python 3.11
+
+### 相關依賴
+Flask==3.0.3
+
+# Quick Start
+```
+cd src
+python main.py
+```
+然後開啟 http://127.0.0.1:8080
