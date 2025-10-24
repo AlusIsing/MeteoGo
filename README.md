@@ -1,6 +1,5 @@
 # MeteoGo
 要做一輩子的天氣預報網站
-![logo](./src/static/img/MeteoGo_without_back.png)
 
 # 技術規格
 python 3.11
