@@ -1,5 +1,5 @@
 # MeteoGo
-一款應該有很認真做的天氣預報網站
+要做一輩子的天氣預報網站
 
 # 技術規格
 python 3.11
@@ -8,6 +8,12 @@ python 3.11
 Flask==3.0.3
 
 # Quick Start
+安裝依賴
+```
+pip install -r requirements.txt
+```
+
+啟動主程式
 ```
 cd src
 python main.py
