@@ -1,1 +1,5 @@
-/src/private_data/
+*api.txt
+
+__pycache__/
+*.py[cod]
+*.pyo
