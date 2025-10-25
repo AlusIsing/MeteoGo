@@ -11,3 +11,5 @@ trim_trailing_whitespace = true
 [*.{png,jpg,jpeg,gif}]
 end_of_line = unset
 charset = unset
+insert_final_newline = false
+trim_trailing_whitespace = false
