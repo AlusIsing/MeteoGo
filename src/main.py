@@ -15,4 +15,4 @@ def index_handler():
 
 if __name__ == "__main__":
     real_port = int(os.environ.get("PORT", PORT))
-    app.run(host=HOST, port=PORT, debug=DEBUG)
+    app.run(host=HOST, port=real_port, debug=DEBUG)
