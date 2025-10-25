@@ -6,6 +6,8 @@ from .utils.env import *
 
 from flask import Flask, render_template
 
+from .utils.API import API
+
 app = Flask(__name__)
 
 @app.route("/")

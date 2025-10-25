@@ -1,3 +1,4 @@
+from .env import *
 import requests
 
 class API:
@@ -14,5 +15,12 @@ class API:
         return None
 
 # load api key
-with open("api.txt", 'r') as f:
-    API.API_KEY = f.read()
+if API_KEY == "":
+    with open("api.txt", 'r') as f:
+        API.API_KEY = f.read()
+        
+        print("Use API KEY with api.txt")
+else:
+    API.API_KEY = API_KEY
+
+    print("Use API KEY with variable")
