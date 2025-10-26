@@ -4,5 +4,7 @@ class RainfallAPI(API):
     def __init__(self):
         pass
     
-    def GetData(parameters):
+    def GetData(self, parameters: dict):
+        url = ""
+        #data = self.APIRequest(url)
         pass
