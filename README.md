@@ -23,3 +23,6 @@ pip install -r requirements.txt
 python -m src.main
 ```
 然後開啟 http://127.0.0.1:8080
+
+# 測試網站
+https://meteogo-production.up.railway.app/
