@@ -4,7 +4,7 @@ import requests
 class API:
     API_KEY = ""
 
-    def GetData(url: str) -> dict:
+    def APIRequest(self, url: str) -> dict:
         response = requests.get(url)
 
         if response.status_code == 200:
