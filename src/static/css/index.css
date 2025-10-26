@@ -6,10 +6,43 @@ head, body {
     box-sizing: border-box;
 }
 
-.top_bar {
+.navbar {
     height: 10%;
+    width: 100%;
+    display: flex;
+    position: fixed;
+    background-color: white;
+    box-shadow: 0 0px 10px rgba(0, 0, 0, 1);
+    z-index: 1000;
+    align-items: center;
 }
 
-.top_bar_logo {
+.navbar_logo {
+    height: 80%;
+    margin-inline: 1%;
+}
+
+.navbar_btn_box {
     height: 100%;
+    display: flex;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.navbar_btn {
+    margin-inline: 1vw;
+    border: 0;
+    font-size: 30px;
+    cursor: pointer;
+    padding: 0;
+    background-color: transparent;
+    align-content: center;
+    text-decoration-line: none;
+    color: black;
+}
+
+.navbar_btn:active {
+    background-color: #80808040;
 }
