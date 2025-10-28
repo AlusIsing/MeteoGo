@@ -17,16 +17,46 @@ head, body {
     width: -webkit-fill-available;
     height: -webkit-fill-available;
     background: rgb(11, 38, 54);
-    margin-top: 5%;
-    margin-left: 5%;
-    margin-bottom: 5%;
+    margin-top: 5vh;
+    margin-left: 5vw;
+    margin-bottom: 5vh;
 }
 
 .white_title {
     position: absolute;
     left: 5%;
     top: 10%;
-    width: 30vw;
+    max-height: 25%;
+}
+
+.blue_content_box {
+    position: absolute;
+    background-color: rgb(51, 136, 187);
+    width: 40vw;
+    height: 8vh;
+    left: -5vw;
+    top: 30vh;
+    color: white;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cactus Classical Serif', serif;
+}
+
+.blue_content_box_slogan {
+    position: absolute;
+    background-color: rgb(51, 136, 187);
+    width: 40vw;
+    height: 10vh;
+    left: -5vw;
+    top: 40vh;
+    color: white;
+    font-size: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cactus Classical Serif', serif;
 }
 
 .slide_box {
@@ -37,11 +67,11 @@ head, body {
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.2);
     width: 55vw;
-    height: 120%;
+    height: 90vh;
     margin: 0;
     position: relative;
     left: 40%;
-    top: -10%;
+    top: -5vh;
 }
 
 .slide_inside_content {

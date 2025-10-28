@@ -3,15 +3,20 @@
 <html>
     <head>
         <title>Meteo Go</title>
+
+        <link rel="icon" href="{{ url_for('static', filename='img/logo/MeteoGo.ico') }}" type="image/x-icon">
+
         <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
         <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+
+        <link href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&display=swap" rel="stylesheet">
 
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
     <body>
         <div class="navbar">
-            <img class="navbar_logo" src="{{ url_for('static', filename='img/MeteoGo_without_back.png') }}">
+            <img class="navbar_logo" src="{{ url_for('static', filename='img/logo/MeteoGo_without_back.png') }}">
             <div class="navbar_btn_box">
                 <a class="navbar_btn" href="/weather_forecast.html">天氣預報</a>
                 <a class="navbar_btn" href="/special_warning.html">特殊警報</a>
@@ -20,7 +25,13 @@
         </div>
         <div class="main_content">
             <div class="main_content_background">
-                <img class="white_title" src="{{ url_for('static', filename='img/MeteoGo_white.png') }}">
+                <img class="white_title" src="{{ url_for('static', filename='img/logo/MeteoGo_white.png') }}">
+                <div class="blue_content_box">
+                    做一輩子的天氣預報
+                </div>
+                <div class="blue_content_box_slogan">
+                    爛評下線中!!!!!
+                </div>
                 <div class="slide_box">
                     <div class="slide_inside_content">
                         <img class="slide_img" src="{{ url_for('static', filename='img/uml/MeteoGo_activity_diagram.png') }}">
