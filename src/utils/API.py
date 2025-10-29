@@ -3,8 +3,9 @@ import requests
 
 class API:
     API_KEY = ""
-
+    url_base = "https://opendata.cwa.gov.tw/api/v1/rest/datastore/"
     def APIRequest(self, url: str) -> dict:
+        url = f"{self.url_base}{url}&Authorization={self.API_KEY}"
         response = requests.get(url)
 
         if response.status_code == 200:
@@ -24,3 +25,4 @@ else:
     API.API_KEY = API_KEY
 
     print("Use API KEY with variable")
+
