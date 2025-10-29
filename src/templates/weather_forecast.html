@@ -3,14 +3,15 @@
 <html>
     <head>
         <title>Meteo Go</title>
-        <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/weather_forecast.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
 
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
     <body>
         <div class="navbar">
-            <img class="navbar_logo" src="{{ url_for('static', filename='img/MeteoGo_without_back.png') }}">
+            <img class="navbar_logo" src="{{ url_for('static', filename='img/logo/MeteoGo_without_back.png') }}">
             <div class="navbar_btn_box">
                 <a class="navbar_btn" href="/weather_forecast.html">天氣預報</a>
                 <a class="navbar_btn" href="/special_warning.html">特殊警報</a>
