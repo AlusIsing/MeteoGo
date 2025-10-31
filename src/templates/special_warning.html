@@ -18,5 +18,27 @@
                 <a class="navbar_btn" href="/rainfall.html">雨量分析</a>
             </div>
         </div>
+        <div class="banner">
+            <!-- Shows banner accroding to weather status -->
+            <!-- WIP: Changes banner accroding to weather status -->
+            <!-- Temp content for page layout arrangement -->
+            <!-- Any of region with current warning will change this banner, priority as the description in "/img/warn/contentinfo.txt" -->
+            <img class="warning_banner" src ="{{ url_for('static', filename='img/warn/clear.png') }}">
+        </div>
+        <div class="warning_status">
+            <tr>警報統整</tr>
+            <div>
+                <tr>目前全台警報總數:0</tr>
+            </div>
+            <!-- Shows overall warning status -->
+        </div>
+        <div class="warning_region">
+            <tr>縣市警報資訊</tr>
+            <div>
+                <tr class="region_select_title">選擇縣市:</tr>
+                <select class="region_select_dropdown" id="regiotitlen_select_dropdown" name="region_select">
+            </div>    
+            <!-- Shows warning information by selectable region -->
+        </div>
     </body>
 </html>
