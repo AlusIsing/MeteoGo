@@ -1,14 +1,17 @@
 #
-#
 # Python version 3.11
 #
 
 from .utils.env import *
 from .CWA import *
 
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
+
+weather_forecast_api = WeatherForecastAPI()
+special_warning_api = SpecialWarningAPI()
+rainfall_api = RainfallAPI()
 
 @app.route("/")
 def index_handler():
@@ -16,15 +19,18 @@ def index_handler():
 
 @app.route("/weather_forecast.html")
 def weather_forecast_handler():
-    return render_template("weather_forecast.html")
+    args_dict = request.args.to_dict()
+    return render_template("weather_forecast.html", data=weather_forecast_api.GetData(args_dict))
 
 @app.route("/special_warning.html")
 def special_warning_handler():
-    return render_template("special_warning.html")
+    args_dict = request.args.to_dict()
+    return render_template("special_warning.html", data=special_warning_api.GetData(args_dict))
 
 @app.route("/rainfall.html")
 def rainfull_handler():
-    return render_template("rainfall.html")
+    args_dict = request.args.to_dict()
+    return render_template("rainfall.html", data=rainfall_api.GetData(args_dict))
 
 if __name__ == "__main__":
     app.run(host=HOST, port=PORT, debug=DEBUG)
