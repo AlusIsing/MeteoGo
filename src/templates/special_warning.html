@@ -32,11 +32,57 @@
             </div>
             <!-- Shows overall warning status -->
         </div>
+        <div class="tw_map" >
+            <tr>警報地圖</tr>
+            <tr>選擇顯示警報類型</tr>
+              <details class="dropdown">
+                    <summary class="dropdown_label">選擇警報</summary>
+                    <div class="dropdown_list">
+                        <div class="dropdown_item">--全部--</div>
+                        <div class="dropdown_item">颱風</div>
+                        <div class="dropdown_item">豪大雨</div>
+                        <div class="dropdown_item">強風</div>
+                        <div class="dropdown_item">高溫</div>
+                        <div class="dropdown_item">低溫</div>
+                        <div class="dropdown_item">濃霧</div>
+                    </div>
+                </details>
+            <iframe src="{{ url_for('static', filename='img/warn/tw_map.svg') }}" frameborder="0" sandbox>
+                <img src="{{ url_for('static', filename='img/warn/tw_map.svg') }}"/>
+            </iframe>
+            
+        </div>
         <div class="warning_region">
             <tr>縣市警報資訊</tr>
             <div>
                 <tr class="region_select_title">選擇縣市:</tr>
-                <select class="region_select_dropdown" id="regiotitlen_select_dropdown" name="region_select">
+                <details class="dropdown">
+                    <summary class="dropdown_label">選擇縣市</summary>
+                    <div class="dropdown_list">
+                        <div class="dropdown_item">台北市</div>
+                        <div class="dropdown_item">新北市</div>
+                        <div class="dropdown_item">桃園市</div>
+                        <div class="dropdown_item">台中市</div>
+                        <div class="dropdown_item">台南市</div>
+                        <div class="dropdown_item">高雄市</div>
+                        <div class="dropdown_item">基隆市</div>
+                        <div class="dropdown_item">新竹市</div>
+                        <div class="dropdown_item">嘉義市</div>
+                        <div class="dropdown_item">新竹縣</div>
+                        <div class="dropdown_item">苗栗縣</div>
+                        <div class="dropdown_item">彰化縣</div>
+                        <div class="dropdown_item">南投縣</div>
+                        <div class="dropdown_item">雲林縣</div>
+                        <div class="dropdown_item">嘉義縣</div>
+                        <div class="dropdown_item">屏東縣</div>
+                        <div class="dropdown_item">宜蘭縣</div>
+                        <div class="dropdown_item">花蓮縣</div>
+                        <div class="dropdown_item">台東縣</div>
+                        <div class="dropdown_item">澎湖縣</div>
+                        <div class="dropdown_item">金門縣</div>
+                        <div class="dropdown_item">連江縣</div>
+                    </div>
+                </details>
             </div>    
             <!-- Shows warning information by selectable region -->
         </div>

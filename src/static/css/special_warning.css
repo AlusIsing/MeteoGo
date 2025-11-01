@@ -1,36 +1,89 @@
 head, body {
-    width: 100vw;
+    width: 100%;
     height: 100vh;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 .banner {
-    width: 100vw;
-    height: 50vh;
-    background-color: gray;
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 5vh;
-    font-weight: bold;
-    text-align: center;
-    padding: 0 2vw;
-    img{
-        max-width: 100%;
-        max-height: 100%;
-        object-fit:  cover;
-        object-position: center ;
-        margin-right: 2vw;
-    }
+    height: 60%;
+    padding-top: 10vh;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    overflow: hidden;
 }
 .warning_status {
     font-size: 4vh;
     font-weight: bold;
     margin-top: 2vh;    
 }
+.tw_map{
+    position:center;
+    z-index:100;
+    width:100%;
+    height:100%;
+    border:0px #888888 solid;
+    overflow-y:hidden;
+}
 .warning_region {
     font-size: 3vh;
     margin-top: 1vh;   
+}
+
+/*Below are dropdown styles referenced from rainfall.css. Credits: @Kelvin*/
+
+.dropdown {
+  position: relative;
+  width: 200px;
+  margin: 10px;
+  z-index: 300;
+}
+
+.dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.dropdown summary::marker {
+  content: "";
+}
+
+.dropdown_label {
+  background-color: #e9eef9;
+  border: 1px solid #c3d0f0;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.2s;
+  user-select: none;
+}
+
+.dropdown_label:hover {
+  background-color: #d7e2fa;
+}
+
+.dropdown_list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: white;
+  border: 1px solid #c3d0f0;
+  border-radius: 8px;
+  margin-top: 5px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  z-index: 200;
+  display: none;
+}
+
+.dropdown[open] .dropdown_list {
+  display: block;
+}
+
+.dropdown_item {
+  padding: 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s;
 }
