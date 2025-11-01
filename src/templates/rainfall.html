@@ -18,5 +18,48 @@
                 <a class="navbar_btn" href="/rainfall.html">雨量分析</a>
             </div>
         </div>
+
+        <!--Adding part-->>
+        <main class="rainfall_main">
+            <section class="rainfall_selection">
+                <h2>雨量分析</h2>
+
+                <!-- 自訂下拉選單：區域 -->
+                <details class="dropdown">
+                    <summary class="dropdown_label">選擇區域</summary>
+                    <div class="dropdown_list">
+                        <div class="dropdown_item">北部</div>
+                        <div class="dropdown_item">中部</div>
+                        <div class="dropdown_item">南部</div>
+                        <div class="dropdown_item">東部</div>
+                    </div>
+                </details>
+
+                <details class="dropdown">
+                    <summary class="dropdown_label">顯示方式</summary>
+                    <div class="dropdown_list">
+                        <div class="dropdown_item">每小時</div>
+                        <div class="dropdown_item">每日</div>
+                        <div class="dropdown_item">每月</div>
+                        <div class="dropdown_item">年度累積</div>
+                    </div>
+                </details>
+            </section>
+
+            <!-- 雨量資料顯示區 -->
+            <section class="rainfall_display">
+                <h2>雨量資料</h2>
+                <div class="rainfall_data_box">請選擇區域與顯示方式以查看資料</div>
+            </section>
+
+            <!-- 圖片顯示區 -->
+            <section class="rainfall_image">
+                <h3>雨量圖示</h3>
+                <div class="image_box">
+                    <img src="{{ url_for('static', filename='img/rainfall_placeholder.png') }}" alt="雨量圖示">
+                </div>
+            </section>
+        </main>
+
     </body>
 </html>
