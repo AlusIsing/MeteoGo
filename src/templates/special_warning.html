@@ -47,9 +47,7 @@
                         <div class="dropdown_item">濃霧</div>
                     </div>
                 </details>
-            <iframe src="{{ url_for('static', filename='img/warn/tw_map.svg') }}" frameborder="0" sandbox>
-                <img src="{{ url_for('static', filename='img/warn/tw_map.svg') }}"/>
-            </iframe>
+                <img class="map" src="{{ url_for('static', filename='img/warn/tw_map.svg') }}"/>
             
         </div>
         <div class="warning_region">
@@ -83,7 +81,22 @@
                         <div class="dropdown_item">連江縣</div>
                     </div>
                 </details>
-            </div>    
+            </div> 
+            <div class="region_warning_info">
+                <div class="region_warning_data_box">
+                    <table>
+                        <tr>
+                            <td>台北市</td>
+                            <td>
+                                <ul>
+                                    <li>豪大雨特報</li>
+                                    <li>高溫資訊</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>   
             <!-- Shows warning information by selectable region -->
         </div>
     </body>
