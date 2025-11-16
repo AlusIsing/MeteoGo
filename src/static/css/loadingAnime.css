@@ -1,0 +1,54 @@
+
+/* Loader 全屏容器 */
+#loaderBox {
+    position: fixed;
+    inset: 0;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+#dropletSvg {
+    height: 70vh;
+    width: auto;
+}
+
+.percent-text {
+    margin-top: 16px;
+    font-size: 28px;
+    color: #333;
+}
+
+/* 淡出動畫 */
+.fade-out {
+    animation: fadeOut 1s forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* Loader 結束後恢復 overflow */
+body.loaded {
+    overflow: auto;
+}
+
+/* 主內容，在 Loader 結束前隱藏 */
+#content {
+    display: none;
+    text-align: center;
+    margin-top: 40px;
+    font-size: 48px;
+}
+
+/* RWD */
+@media (max-width: 600px) {
+    #dropletSvg { height: 65vh; }
+    .percent-text { font-size: 20px; }
+}
