@@ -8,6 +8,7 @@
 
         <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
         <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/loadingAnime.css') }}">
 
         <link href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&display=swap" rel="stylesheet">
 
@@ -23,6 +24,41 @@
                 <a class="navbar_btn" href="/rainfall.html">雨量分析</a>
             </div>
         </div>
+            
+    <!-- =========================== -->
+    <!--  FULL SCREEN LOADER 載入動畫請加入這個區塊-->
+    <!-- =========================== -->
+    <div id="loaderBox">
+        <svg id="dropletSvg" viewBox="0 0 300 500" preserveAspectRatio="xMidYMid meet">
+
+            <defs>
+                <!-- 水滴遮罩 -->
+                <clipPath id="dropletClip">
+                    <path d="
+                        M150 0
+                        C260 120 300 260 300 330
+                        C300 430 230 500 150 500
+                        C70 500 0 430 0 330
+                        C0 260 40 120 150 0 Z
+                    " />
+                </clipPath>
+            </defs>
+
+            <!-- 背景 -->
+            <rect width="300" height="500" fill="#e0f5ff" clip-path="url(#dropletClip)" />
+
+            <!-- 波浪 + 水位 -->
+            <g clip-path="url(#dropletClip)">
+                <path id="wave1" fill="#4bb7ff" opacity="0.8"></path>
+                <path id="wave2" fill="#4bb7ff" opacity="0.5"></path>
+                <rect id="water" width="300" height="0" fill="rgba(75,183,255,0.75)"></rect>
+            </g>
+
+        </svg>
+
+        <div id="percentText" class="percent-text">0%</div>
+    </div>
+
         <div class="main_content">
             <div class="main_content_background">
                 <img class="white_title" src="{{ url_for('static', filename='img/logo/MeteoGo_white.png') }}">
