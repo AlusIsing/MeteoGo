@@ -4,6 +4,7 @@ head, body {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    background: linear-gradient(to right,white 0%, #8CA9FF 20%,#8CA9FF 80%, white 100%);
 }
 
 .rainfall_main {
