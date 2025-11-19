@@ -1,70 +1,189 @@
 <!DOCTYPE html>
+<html lang="zh-Hant">
 
-<html>
-    <head>
-        <title>Meteo Go</title>
-        <link rel="stylesheet" href="{{ url_for('static', filename='css/rainfall.css') }}">
-        <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+<head>
+    <meta charset="UTF-8">
+    <title>Meteo Go</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    </head>
-    <body>
-        <div class="navbar">
-            <img class="navbar_logo" src="{{ url_for('static', filename='img/logo/MeteoGo_without_back.png') }}">
-            <div class="navbar_btn_box">
-                <a class="navbar_btn" href="/weather_forecast.html">天氣預報</a>
-                <a class="navbar_btn" href="/special_warning.html">特殊警報</a>
-                <a class="navbar_btn" href="/rainfall.html">雨量分析</a>
-            </div>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/rainfall.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+
+    <style>
+        /* 表格樣式 - 淺藍色 */
+        .rainfall_table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .rainfall_table th,
+        .rainfall_table td {
+            border: 1px solid #87CEFA;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .rainfall_table th {
+            background-color: #87CEFA;
+            color: #fff;
+        }
+
+        .rainfall_table tr:nth-child(even) {
+            background-color: #E0F7FF;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <img class="navbar_logo" src="{{ url_for('static', filename='img/logo/MeteoGo_without_back.png') }}">
+        <div class="navbar_btn_box">
+            <a class="navbar_btn" href="/weather_forecast.html">天氣預報</a>
+            <a class="navbar_btn" href="/special_warning.html">特殊警報</a>
+            <a class="navbar_btn" href="/rainfall.html">雨量分析</a>
         </div>
-        <div class="subpage-Header">
-            <a class="subpage-Header_Logo hover" href="#"></a>
-            <!-- 標題 -->
-            <h1 class="subpage-Header_Ttl serif">故事</h1>
+    </div>
 
-        </div>
-        <!--Adding part-->>
-        <main class="rainfall_main">
-            <section class="rainfall_selection">
-                <h2>雨量分析</h2>
+    <!-- Header -->
+    <div class="subpage-Header">
+        <a class="subpage-Header_Logo hover" href="#"></a>
+        <h1 class="subpage-Header_Ttl serif">雨量分析</h1>
+    </div>
 
-                <!-- 自訂下拉選單：區域 -->
-                <details class="dropdown">
-                    <summary class="dropdown_label">選擇區域</summary>
-                    <div class="dropdown_list">
-                        <div class="dropdown_item">北部</div>
-                        <div class="dropdown_item">中部</div>
-                        <div class="dropdown_item">南部</div>
-                        <div class="dropdown_item">東部</div>
-                    </div>
-                </details>
+    <!-- Main Content -->
+    <main class="rainfall_main">
 
-                <details class="dropdown">
-                    <summary class="dropdown_label">顯示方式</summary>
-                    <div class="dropdown_list">
-                        <div class="dropdown_item">每小時</div>
-                        <div class="dropdown_item">每日</div>
-                        <div class="dropdown_item">每月</div>
-                        <div class="dropdown_item">年度累積</div>
-                    </div>
-                </details>
-            </section>
+        <!-- 左側選單 -->
+        <section class="rainfall_selection">
+            <h2>選擇條件</h2>
 
-            <!-- 雨量資料顯示區 -->
-            <section class="rainfall_display">
-                <h2>雨量資料</h2>
-                <div class="rainfall_data_box">請選擇區域與顯示方式以查看資料</div>
-            </section>
-
-            <!-- 圖片顯示區 -->
-            <section class="rainfall_image">
-                <h3>雨量圖示</h3>
-                <div class="image_box">
-                    <img src="{{ url_for('static', filename='img/rainfall_placeholder.png') }}" alt="雨量圖示">
+            <!-- 區域 -->
+            <details class="dropdown" id="region_dropdown">
+                <summary class="dropdown_label">選擇區域</summary>
+                <div class="dropdown_list" id="region_list">
+                    <div class="dropdown_item" data-region="north">北部</div>
+                    <div class="dropdown_item" data-region="central">中部</div>
+                    <div class="dropdown_item" data-region="south">南部</div>
+                    <div class="dropdown_item" data-region="east">東部</div>
+                    <div class="dropdown_item" data-region="islands">離島</div>
                 </div>
-            </section>
-        </main>
+            </details>
 
-    </body>
+            <!-- 縣市 -->
+            <details class="dropdown" id="city_dropdown">
+                <summary class="dropdown_label">選擇縣市</summary>
+                <div class="dropdown_list" id="city_list">
+                    <div class="dropdown_item">（請先選擇區域）</div>
+                </div>
+            </details>
+
+        </section>
+
+        <!-- 顯示資料 -->
+        <section class="rainfall_display">
+            <h2>雨量資料</h2>
+            <div id="rainfall_table" class="rainfall_data_box">
+                請選擇區域與縣市
+            </div>
+        </section>
+
+        <!-- 圖片顯示區 -->
+        <section class="rainfall_image">
+            <h3>雨量圖示</h3>
+            <div class="image_box">
+                <img src="{{ url_for('static', filename='img/rainfall_placeholder.png') }}" alt="雨量圖示">
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const regionCities = {
+            north: ["台北市", "新北市", "基隆市", "桃園市", "新竹縣", "新竹市"],
+            central: ["苗栗縣", "台中市", "彰化縣", "南投縣", "雲林縣"],
+            south: ["嘉義市", "嘉義縣", "台南市", "高雄市", "屏東縣"],
+            east: ["宜蘭縣", "花蓮縣", "台東縣"],
+            islands: ["澎湖縣", "金門縣", "連江縣"]
+        };
+
+        let selectedRegion = null;
+        let selectedCity = null;
+
+        const regionDropdown = document.getElementById("region_dropdown");
+        const cityDropdown = document.getElementById("city_dropdown");
+
+        /* 點擊區域 → 更新縣市 */
+        document.querySelectorAll("#region_list .dropdown_item").forEach(item => {
+            item.addEventListener("click", () => {
+                selectedRegion = item.dataset.region;
+                // 更新 summary 顯示
+                document.querySelector("#region_dropdown summary").textContent = item.textContent;
+                // 收回 dropdown
+                regionDropdown.removeAttribute("open");
+
+                // 更新縣市清單
+                const cities = regionCities[selectedRegion];
+                const cityList = document.getElementById("city_list");
+                cityList.innerHTML = "";
+                cities.forEach(c => {
+                    const div = document.createElement("div");
+                    div.className = "dropdown_item";
+                    div.textContent = c;
+                    div.addEventListener("click", () => {
+                        selectedCity = c;
+                        document.querySelector("#city_dropdown summary").textContent = c;
+                        cityDropdown.removeAttribute("open");
+                        updateTable();
+                    });
+                    cityList.appendChild(div);
+                });
+
+                updateTable();
+            });
+        });
+
+        function updateTable() {
+            const box = document.getElementById("rainfall_table");
+            if (!selectedRegion || !selectedCity) {
+                box.innerHTML = "請選擇區域與縣市";
+                return;
+            }
+
+            box.innerHTML = `
+                <h4>${selectedCity} 雨量資料</h4>
+                <table class="rainfall_table">
+                    <tr>
+                        <th>測站</th>
+                        <th>區</th>
+                        <th>過去1小時 (mm)</th>
+                        <th>過去6小時 (mm)</th>
+                        <th>過去12小時 (mm)</th>
+                        <th>過去24小時 (mm)</th>
+                        <th>過去48小時 (mm)</th>
+                    </tr>
+                    <tr>
+                        <td>測站範例 1</td>
+                        <td>範例區</td>
+                        <td>0.0</td>
+                        <td>--</td>
+                        <td>3.5</td>
+                        <td>12.0</td>
+                        <td>--</td>
+                    </tr>
+                    <tr>
+                        <td>測站範例 2</td>
+                        <td>範例區</td>
+                        <td>1.2</td>
+                        <td>2.5</td>
+                        <td>4.0</td>
+                        <td>15.0</td>
+                        <td>--</td>
+                    </tr>
+                </table>
+            `;
+        }
+    </script>
+</body>
 </html>
