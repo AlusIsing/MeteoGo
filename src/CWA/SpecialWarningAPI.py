@@ -3,9 +3,7 @@ import os
 import json
 import time
 import datetime
-import calendar
 
-from pprint import pprint
 ### for API callers:
 # Timezone: UTC+8
 # 
