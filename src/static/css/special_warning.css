@@ -12,6 +12,16 @@ head, body {
     background-repeat: no-repeat;
     background-size: cover;
     overflow: hidden;
+    position: fixed;
+    z-index: -1;
+}
+.banner_padding {
+    height: 70%;
+}
+.banner_gradient {
+  position: relative;
+    height: 10vh;
+    background: linear-gradient(to top, #FFFFFF, #C1E59F);
 }
 .warning_status {
     border-radius: 16px;
