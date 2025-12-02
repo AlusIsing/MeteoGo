@@ -7,7 +7,7 @@ function VTC([...items]) {
       const max = Math.max(...nums);
 
       // 設定縮放範圍
-      const minHeight = 50;
+      const minHeight = 0;
       const maxHeight = 200;
 
       nums.forEach(value => {
@@ -17,7 +17,7 @@ function VTC([...items]) {
         if (max === min) {
           height = (minHeight + maxHeight) / 2; // 如果都一樣，取平均
         } else {
-          height = ((value - min) / (max - min)) * (maxHeight - minHeight) + minHeight;
+          height = ((value) / (max)) * (maxHeight ) ;
         }
 
         // 設定內容與樣式
