@@ -4,7 +4,7 @@
 const AMPLITUDE = 25;
 const WAVELENGTH = 150;
 const SPEED = 2;
-const PHASE_SHIFT = Math.PI / 2; 
+const PHASE_SHIFT = Math.PI / 2;
 const WATER_SPEED = 0.4;
 
 // =====================
@@ -17,8 +17,46 @@ const loaderBox = document.getElementById("loaderBox");
 const percentText = document.getElementById("percentText");
 const content = document.getElementById("content");
 
-let progress = 0;
+let progress = 0;   // ← ✔ 現在由真實載入進度控制
 let t = 0;
+
+// ================================
+// ⭐ 真實頁面載入進度監控機制
+// ================================
+let totalResources = 0;
+let loadedResources = 0;
+
+// 監控全部資源
+const perfObserver = new PerformanceObserver((list) => {
+    for (const entry of list.getEntries()) {
+        totalResources++;
+    }
+});
+perfObserver.observe({ type: "resource", buffered: true });
+
+// DOM Ready
+document.addEventListener("readystatechange", () => {
+    updateProgress();
+});
+
+// window load → 所有圖片等資源完成
+window.addEventListener("load", () => {
+    const entries = performance.getEntriesByType("resource");
+    totalResources = entries.length;
+    updateProgress(true);
+});
+
+// 更新進度
+function updateProgress(forceFinish = false) {
+    const entries = performance.getEntriesByType("resource");
+    loadedResources = entries.filter(r => r.responseEnd > 0).length;
+
+    let p = totalResources ? (loadedResources / totalResources) * 100 : 0;
+
+    if (forceFinish) p = 100;
+
+    progress = Math.max(progress, p); // ↑ 只往上不往下
+}
 
 
 // =====================
@@ -48,8 +86,6 @@ function generateWavePath(offsetX, amp, phase) {
 // =====================
 function animate() {
     t += 0.016;
-    progress += WATER_SPEED;
-    if (progress > 100) progress = 100;
 
     percentText.textContent = Math.floor(progress) + "%";
 
@@ -59,19 +95,18 @@ function animate() {
     water.setAttribute("height", h);
     water.setAttribute("y", fullHeight - h);
 
-    // 波浪左右流動
+    // 波浪流動
     const offsetX = t * SPEED * 60;
     wave1.setAttribute("d", generateWavePath(offsetX, AMPLITUDE, 0));
     wave2.setAttribute("d", generateWavePath(offsetX * 1.2, AMPLITUDE * 0.9, PHASE_SHIFT));
 
-    // ✔ 達 100% → 整個 Loader 淡出並移除
+    // ✔ 完成後淡出 loader
     if (progress >= 100 && !window.fadeTriggered) {
         window.fadeTriggered = true;
-
         loaderBox.classList.add("fade-out");
 
         setTimeout(() => {
-            loaderBox.remove();           // 從 DOM 移除
+            loaderBox.remove();
             content.style.display = "block";
             document.body.classList.add("loaded");
         }, 1200);
