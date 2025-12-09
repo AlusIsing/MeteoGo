@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 
+<script> src = "src/static/js/SpecialWarning.js"</script>
+
 <html>
     <head>
         <title>Meteo Go</title>
@@ -28,10 +30,11 @@
         <div class="banner_padding">
         </div>
         <div class="banner_gradient"></div>
+        <div class="main_body">
         <div class="warning_status">
             <tr>警報統整</tr>
             <div>
-                <tr>目前全台警報總數:0</tr>
+                <tr>目前全台警報總數:<script>document.write(totalWarningcount)</script></tr>
             </div>
             <!-- Shows overall warning status -->
         </div>
@@ -39,8 +42,8 @@
             <tr>警報地圖</tr>
             <tr>選擇顯示警報類型</tr>
               <details class="dropdown">
-                    <summary class="dropdown_label">選擇警報</summary>
-                    <div class="dropdown_list">
+                    <summary class="dropdown_label" id = "type_selector">選擇警報</summary>
+                    <div class="dropdown_list" id = "type_list">
                         <div class="dropdown_item">--全部--</div>
                         <div class="dropdown_item">颱風</div>
                         <div class="dropdown_item">豪大雨</div>
@@ -59,8 +62,8 @@
             <div>
                 <tr class="region_select_title">選擇縣市:</tr>
                 <details class="dropdown">
-                    <summary class="dropdown_label">選擇縣市</summary>
-                    <div class="dropdown_list">
+                    <summary class="dropdown_label" id = "county_selector">選擇縣市</summary>
+                    <div class="dropdown_list" id = "county_list">
                         <div class="dropdown_item">台北市</div>
                         <div class="dropdown_item">新北市</div>
                         <div class="dropdown_item">桃園市</div>
@@ -103,5 +106,6 @@
             </div>   
             <!-- Shows warning information by selectable region -->
         </div>
+    </div>
     </body>
 </html>

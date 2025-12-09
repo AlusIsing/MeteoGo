@@ -16,7 +16,7 @@ class SpecialWarningAPI_error(Exception):
 class SpecialWarningAPI(API):
 
     def __init__(self):
-        self.last_updated_time = datetime.datetime.now(tz=datetime.timezone(datetime.timedelta(hours=8)))
+        self.last_updated_time = datetime.datetime.now(tz=datetime.timezone(datetime.timedelta(hours=8))) - datetime.timedelta(days = 1000)
         if not os.path.exists("./temp/"):
             os.makedirs("./temp/")
         if not os.path.exists("./temp/SpecialWarning_county.json"):
@@ -132,6 +132,8 @@ class SpecialWarningAPI(API):
         finally:
             pass
         for haz in data["records"]["record"]:
+            if not "hazardConditions" in haz:
+                continue
             name = haz["hazardConditions"]["hazards"]["hazard"][0]["info"]["phenomena"]
             result[name] = {}
             result[name]["validTime"] = haz["datasetInfo"].get("validTime", {})
