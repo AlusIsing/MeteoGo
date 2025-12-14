@@ -1,7 +1,378 @@
-head, body {
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+head,
+body {
     width: 100vw;
-    height: 100vh;
+    min-height: 100vh;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    color: #333;
+    background-color: #f0f2f5;
+}
+
+.banner {
+    height: 60vh;
+    padding-top: 10vh;
+    background-image: url('../img/banner_bg.jpg');
+    /* Assuming a background image exists or fallback */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    /* Fallback gradient */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: -1;
+}
+
+.banner_padding {
+    height: 45vh;
+    /* Push content down */
+}
+
+.banner_gradient {
+    position: relative;
+    height: 15vh;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #f0f2f5 100%);
+    margin-top: -1px;
+    /* Fix sub-pixel gaps */
+}
+
+/* Control Panel */
+.control-panel {
+    position: relative;
+    max-width: 1000px;
+    margin: -50px auto 30px;
+    /* Overlap banner slightly */
+    padding: 0 20px;
+    z-index: 10;
+}
+
+.glass-container {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-width: 200px;
+}
+
+.input-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #555;
+    margin-left: 4px;
+}
+
+select,
+input[type="text"] {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+    background: #fff;
+    font-size: 1rem;
+    color: #333;
+    transition: all 0.3s ease;
+    outline: none;
+    appearance: none;
+    /* Remove default arrow */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em;
+}
+
+input[type="text"] {
+    background-image: none;
+}
+
+select:focus,
+input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+.search-btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    height: 46px;
+    /* Match input height roughly */
+}
+
+.search-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.search-btn:active {
+    transform: translateY(0);
+}
+
+/* Page Title & Error */
+h1 {
+    text-align: center;
+    margin: 20px 0 40px;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #2d3748;
+}
+
+.error-msg {
+    text-align: center;
+    color: #e53e3e;
+    background: #fff5f5;
+    border: 1px solid #fed7d7;
+    padding: 15px;
+    border-radius: 8px;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+/* Weather Cards */
+/* Dashboard & Cards */
+.dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto 50px;
+    padding: 0 20px;
+}
+
+.district-section {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.district-title {
+    margin: 0 0 20px 10px;
+    font-size: 1.5rem;
+    color: #2d3748;
+    font-weight: 700;
+}
+
+/* Forecast Grid Container (Replaces Scroll) */
+.forecast-scroll-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 3 Cards side-by-side */
+    gap: 20px;
+    padding-bottom: 5px;
+    width: 100%;
+}
+
+.time-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    width: 100%;
+    box-sizing: border-box;
+    /* Ensure padding doesn't affect width */
+}
+
+.time-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+}
+
+.time-header {
+    font-size: 1.1rem;
+    color: #718096;
+    margin-bottom: 15px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.icon-box img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.1));
+    margin-bottom: 15px;
+}
+
+.temp-box {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #2d3748;
+    margin-bottom: 15px;
+}
+
+.info-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.wx-text {
+    font-size: 1.1rem;
+    color: #4a5568;
+    text-align: center;
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+.pop-text {
+    font-size: 1rem;
+    color: #4299e1;
+    font-weight: 700;
+    background: #ebf8ff;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+/* =========================================
+   Responsive Web Design (RWD)
+   ========================================= */
+
+/* 1. Mobile Devices (Portrait Phones, < 768px) */
+/* Stacking cards on mobile for "Full Width" feel */
+@media screen and (max-width: 768px) {
+    .forecast-scroll-container {
+        grid-template-columns: 1fr;
+        /* Stack vertically for mobile */
+        gap: 15px;
+    }
+
+    .time-card {
+        flex-direction: row;
+        /* Horizontal card on mobile for compact vertical space */
+        justify-content: space-between;
+        padding: 20px;
+        align-items: center;
+    }
+
+    .time-card>* {
+        margin-bottom: 0 !important;
+        /* Reset margins for row layout */
+    }
+
+    .time-header {
+        width: 80px;
+        font-size: 1rem;
+        text-align: left;
+    }
+
+    .icon-box img {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 0;
+    }
+
+    .temp-box {
+        font-size: 1.5rem;
+        margin-bottom: 0;
+    }
+
+    .info-box {
+        width: auto;
+        align-items: flex-end;
+    }
+
+    .wx-text {
+        font-size: 0.9rem;
+        text-align: right;
+    }
+}
+
+/* 2. Very Small Screens (< 480px) */
+@media screen and (max-width: 480px) {
+    .banner {
+        height: 40vh;
+    }
+
+    .banner_padding {
+        height: 25vh;
+    }
+
+    .control-panel {
+        margin-top: -60px;
+        padding: 0 15px;
+    }
+
+    .glass-container {
+        padding: 20px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .input-group {
+        width: 100%;
+    }
+
+    .search-btn {
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .district-section {
+        padding: 15px;
+    }
+
+    .time-card {
+        padding: 15px;
+    }
+}
+
+/* 3. Laptops (Small Screens, 769px - 1024px) */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    .glass-container {
+        padding: 25px;
+        justify-content: space-between;
+    }
+
+    .input-group {
+        min-width: 160px;
+    }
+
+    .dashboard-container {
+        max-width: 900px;
+    }
+}
+
+/* 4. Desktops (Large Screens, > 1025px) */
+@media screen and (min-width: 1025px) {
+    .dashboard-container {
+        max-width: 1200px;
+    }
 }

@@ -1,22 +1,182 @@
 <!DOCTYPE html>
 
 <html>
-    <head>
-        <title>Meteo Go</title>
-        <link rel="stylesheet" href="{{ url_for('static', filename='css/weather_forecast.css') }}">
-        <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
 
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    </head>
-    <body>
-        <div class="navbar">
-            <img class="navbar_logo" src="{{ url_for('static', filename='img/logo/MeteoGo_without_back.png') }}">
-            <div class="navbar_btn_box">
-                <a class="navbar_btn" href="/weather_forecast.html">天氣預報</a>
-                <a class="navbar_btn" href="/special_warning.html">特殊警報</a>
-                <a class="navbar_btn" href="/rainfall.html">雨量分析</a>
+<head>
+    <title>MeteoGo 天氣預報</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/weather_forecast.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+    <div class="navbar">
+        <img class="navbar_logo" src="{{ url_for('static', filename='img/logo/MeteoGo_without_back.png') }}">
+        <div class="navbar_btn_box">
+            <a class="navbar_btn" href="/weather_forecast.html">天氣預報</a>
+            <a class="navbar_btn" href="/special_warning.html">特殊警報</a>
+            <a class="navbar_btn" href="/rainfall.html">雨量分析</a>
+        </div>
+    </div>
+
+    <div class="banner">
+        <!-- <img class="warning_banner" src ="{{ url_for('static', filename='img/warn/clear.png') }}"> -->
+    </div>
+    <div class="banner_padding">
+    </div>
+    <div class="banner_gradient"></div>
+
+    <!-- Control Panel -->
+    <div class="control-panel">
+        <div class="glass-container">
+            <div class="input-group">
+                <label>縣市</label>
+                <select id="city-select">
+                    <option value="宜蘭縣">宜蘭縣</option>
+                    <option value="桃園市">桃園市</option>
+                    <option value="新竹縣">新竹縣</option>
+                    <option value="苗栗縣">苗栗縣</option>
+                    <option value="彰化縣">彰化縣</option>
+                    <option value="南投縣">南投縣</option>
+                    <option value="雲林縣">雲林縣</option>
+                    <option value="嘉義縣">嘉義縣</option>
+                    <option value="屏東縣">屏東縣</option>
+                    <option value="臺東縣">臺東縣</option>
+                    <option value="花蓮縣">花蓮縣</option>
+                    <option value="澎湖縣">澎湖縣</option>
+                    <option value="基隆市">基隆市</option>
+                    <option value="新竹市">新竹市</option>
+                    <option value="嘉義市">嘉義市</option>
+                    <option value="臺北市">臺北市</option>
+                    <option value="高雄市">高雄市</option>
+                    <option value="新北市">新北市</option>
+                    <option value="臺中市">臺中市</option>
+                    <option value="臺南市">臺南市</option>
+                    <option value="連江縣">連江縣</option>
+                    <option value="金門縣">金門縣</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>預報長度</label>
+                <select id="duration-select">
+                    <option value="3d">3 天預報</option>
+                    <option value="7d">1 週預報</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>地區 (選填)</label>
+                <select id="district-select">
+                    <option value="">全縣市</option>
+                </select>
+            </div>
+
+            <button class="search-btn" onclick="submitQuery()">查詢天氣</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/districts.js') }}"></script>
+    <script>
+        function SubmitForm(url, params = {}) {
+            const form = document.createElement('form');
+            form.method = 'GET';
+            form.action = url;
+            for (const key in params) {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = key;
+                input.value = params[key];
+                form.appendChild(input);
+            }
+            document.body.appendChild(form);
+            form.submit();
+            document.body.removeChild(form);
+        }
+
+        function updateDistricts() {
+            const citySelect = document.getElementById('city-select');
+            const districtSelect = document.getElementById('district-select');
+            const selectedCity = citySelect.value;
+
+            // Clear current options
+            districtSelect.innerHTML = '<option value="">全縣市</option>';
+
+            if (selectedCity && districtData[selectedCity]) {
+                const districts = districtData[selectedCity];
+                districts.forEach(district => {
+                    const option = document.createElement('option');
+                    option.value = district;
+                    option.textContent = district;
+                    districtSelect.appendChild(option);
+                });
+            }
+        }
+
+        function submitQuery() {
+            const city = document.getElementById('city-select').value;
+            const duration = document.getElementById('duration-select').value;
+            const district = document.getElementById('district-select').value;
+
+            const params = {
+                city: city,
+                duration: duration
+            };
+
+            if (district && district.trim() !== "") {
+                params.district = district;
+            }
+
+            SubmitForm('/weather_forecast.html', params);
+        }
+
+        // Initialize
+        document.getElementById('city-select').addEventListener('change', updateDistricts);
+
+        // Trigger once on load to populate default (Yilan)
+        window.addEventListener('load', updateDistricts);
+    </script>
+    <h1>{{ data.city }} 天氣預報</h1>
+
+    {% if data.error %}
+    <div style="color: red;">發生錯誤：{{ data.error }}</div>
+    {% else %}
+
+    {% if data.locations_data|length == 0 %}
+    <div class="error-msg">
+        <h2>查無資料</h2>
+        <p>找不到相關天氣資訊，請確認您選擇的縣市與地區是否正確。</p>
+    </div>
+    {% else %}
+    <div class="dashboard-container">
+        {% for location in data.locations_data %}
+        <div class="district-section">
+            <h2 class="district-title">{{ location.district }}</h2>
+
+            <div class="forecast-scroll-container">
+                {% for item in location.forecasts %}
+                <div class="time-card">
+                    <div class="time-header">{{ item.start_time }}</div>
+                    <div class="icon-box">
+                        <img src="{{ url_for('static', filename=item.icon) }}" alt="Weather">
+                    </div>
+                    <div class="temp-box">{{ item.t }}°C</div>
+                    <div class="info-box">
+                        <span class="wx-text">{{ item.wx }}</span>
+                        <span class="pop-text">降雨: {{ item.pop_percentage }}</span>
+                    </div>
+                </div>
+                {% endfor %}
             </div>
         </div>
-    </body>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% endif %}
+
+</body>
+
 </html>
