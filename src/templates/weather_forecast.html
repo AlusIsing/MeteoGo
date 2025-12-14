@@ -49,7 +49,7 @@
                     <option value="基隆市">基隆市</option>
                     <option value="新竹市">新竹市</option>
                     <option value="嘉義市">嘉義市</option>
-                    <option value="臺北市">臺北市</option>
+                    <option value="臺北市" selected>臺北市</option>
                     <option value="高雄市">高雄市</option>
                     <option value="新北市">新北市</option>
                     <option value="臺中市">臺中市</option>
@@ -62,7 +62,7 @@
             <div class="input-group">
                 <label>預報長度</label>
                 <select id="duration-select">
-                    <option value="3d">3 天預報</option>
+                    <option value="36h">36 小時預報</option>
                     <option value="7d">1 週預報</option>
                 </select>
             </div>
@@ -138,7 +138,7 @@
         // Trigger once on load to populate default (Yilan)
         window.addEventListener('load', updateDistricts);
     </script>
-    <h1>{{ data.city }} 天氣預報</h1>
+    <h1>{{ data.city }} {{ data.title_duration }}天氣預報</h1>
 
     {% if data.error %}
     <div style="color: red;">發生錯誤：{{ data.error }}</div>
@@ -157,7 +157,7 @@
 
             <div class="forecast-scroll-container">
                 {% for item in location.forecasts %}
-                <div class="time-card">
+                <div class="time-card {{ item.temp_class }}">
                     <div class="time-header">{{ item.start_time }}</div>
                     <div class="icon-box">
                         <img src="{{ url_for('static', filename=item.icon) }}" alt="Weather">

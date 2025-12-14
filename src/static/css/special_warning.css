@@ -4,6 +4,8 @@ head, body {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    color: rgb(32, 32, 32);
 }
 .banner {
     height: 60%;
@@ -20,26 +22,30 @@ head, body {
 .banner_gradient {
     position: relative;
     height: 10vh;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0),rgba(255, 255, 255, 0.45) 30%, #FFFFFF 85%);
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0),rgba(255, 255, 255, 0.4) 30%, rgba(248, 248, 248, 0.88) 95%);
 }
 .main_body{
   padding-top: 1vh;
   overflow-y: visible;
   overflow-x: hidden;
-  background: #FFFFFF;
+  background: rgba(248, 248, 248, 0.88);
 }
 .warning_status {
+    padding: 20px;
     border-radius: 16px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     font-size: 4vh;
     font-weight: bold;
-    margin-top: 2vh;    
+    margin-top: 2vh;
+    background:rgba(255,255,255,0.9);    
 }
 .tw_map{
     border-radius: 16px;
+    padding: 20px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     font-size: 3vh;
     margin-top: 1vh;   
+    background: rgba(255,255,255,0.9);
     .map {
       position:center;
       z-index:100;
@@ -50,10 +56,12 @@ head, body {
     }
 }
 .warning_region {
+    padding: 20px;
     border-radius: 16px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     font-size: 3vh;
-    margin-top: 1vh;   
+    margin-top: 1vh;
+    background: rgba(255,255,255,0.9);
 }
 
 /*Below are dropdown styles referenced from rainfall.css. Credits: @Kelvin*/
