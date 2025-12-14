@@ -32,5 +32,11 @@ def rainfull_handler():
     args_dict = request.args.to_dict()
     return render_template("rainfall.html", data=rainfall_api.GetData(args_dict))
 
+@app.route("/api/rainfall_json")
+def rainfall_json():
+    args_dict = request.args.to_dict()
+    data = rainfall_api.GetData(args_dict)
+    return
+
 if __name__ == "__main__":
     app.run(host=HOST, port=PORT, debug=DEBUG)
