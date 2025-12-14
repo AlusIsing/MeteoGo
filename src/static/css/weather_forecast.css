@@ -173,10 +173,37 @@ h1 {
 }
 
 .district-title {
-    margin: 0 0 20px 10px;
+    margin: 0 0 20px 0;
     font-size: 1.5rem;
-    color: #2d3748;
+    color: #fff;
     font-weight: 700;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    padding: 10px 20px;
+    border-radius: 10px;
+    display: inline-block;
+    box-shadow: 0 4px 6px rgba(102, 126, 234, 0.25);
+}
+
+
+/* Temp Classes */
+.time-card.temp-hot {
+    background: linear-gradient(135deg, #fff 50%, #fff5f5 100%);
+    border-top: 6px solid #fc8181;
+}
+
+.time-card.temp-warm {
+    background: linear-gradient(135deg, #fff 50%, #fffff0 100%);
+    border-top: 6px solid #f6e05e;
+}
+
+.time-card.temp-comfort {
+    background: linear-gradient(135deg, #fff 50%, #f0fff4 100%);
+    border-top: 6px solid #68d391;
+}
+
+.time-card.temp-cool {
+    background: linear-gradient(135deg, #fff 50%, #ebf8ff 100%);
+    border-top: 6px solid #63b3ed;
 }
 
 /* Forecast Grid Container (Replaces Scroll) */
