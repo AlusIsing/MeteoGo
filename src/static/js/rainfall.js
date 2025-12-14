@@ -5,10 +5,10 @@ document.addEventListener("DOMContentLoaded", () => {
      * 用於下拉選單的動態生成
      */
     const regionCities = {
-        north: ["台北市", "新北市", "基隆市", "桃園市", "新竹縣", "新竹市"],
-        central: ["苗栗縣", "台中市", "彰化縣", "南投縣", "雲林縣"],
-        south: ["嘉義市", "嘉義縣", "台南市", "高雄市", "屏東縣"],
-        east: ["宜蘭縣", "花蓮縣", "台東縣"],
+        north: ["臺北市", "新北市", "基隆市", "桃園市", "新竹縣", "新竹市"],
+        central: ["苗栗縣", "臺中市", "彰化縣", "南投縣", "雲林縣"],
+        south: ["嘉義市", "嘉義縣", "臺南市", "高雄市", "屏東縣"],
+        east: ["宜蘭縣", "花蓮縣", "臺東縣"],
         islands: ["澎湖縣", "金門縣", "連江縣"]
     };
 
@@ -40,29 +40,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /**
      * 讀取雨量 JSON 資料
-     * fetch: 取得 /static/json/rainfall.json 檔案
+     * fetch: rainfall.json 檔案
      * 解析成功後 rainfallData 會存放所有測站資料
      * 若失敗則顯示錯誤訊息
      */
-    fetch("/static/json/rainfall.json")
-        .then(res => {
-            // 檢查 HTTP 狀態
-            if (!res.ok) throw new Error("HTTP error " + res.status);
-            return res.json();
-        })
-        .then(json => {
-            // rainfallData: 陣列，每個元素為一個測站的物件
-            rainfallData = (json && json.records && Array.isArray(json.records.Station)) 
-                ? json.records.Station 
-                : [];
-            console.log("rainfallData loaded, count =", rainfallData.length);
-            renderInitialState();
-        })
-        .catch(err => {
-            // 例外處理：資料載入失敗
-            console.error("讀取 rainfall.json 失敗：", err);
-            rainfallBox.innerHTML = "雨量資料讀取失敗，請稍後再試。";
-        });
+    const params = new URLSearchParams({
+    RainfallElement: "Past1hr,Past6hr,Past12hr,Past24hr,Past2days",
+    GeoInfo: "CountyName,TownName"
+    });
+
+    fetch(`/api/rainfall_json?${params.toString()}`)
+    .then(res => {
+        if (!res.ok) throw new Error("HTTP error " + res.status);
+        return res.json();
+    })
+    .then(json => {
+        // 結構仍然是氣象局原始格式
+        rainfallData = (json && json.records && Array.isArray(json.records.Station))
+            ? json.records.Station
+            : [];
+
+        console.log("rainfallData loaded from backend, count =", rainfallData.length);
+        renderInitialState();
+    })
+    .catch(err => {
+        console.error("讀取 rainfall API 失敗：", err);
+        rainfallBox.innerHTML = "雨量資料讀取失敗，請稍後再試。";
+    });
 
     /**
      * 區域下拉選單點擊事件
@@ -172,13 +176,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // 無資料時顯示提示
         if (!filtered.length) {
-            rainfallBox.innerHTML = `<h4>${selectedCity} 無資料</h4>`;
+            rainfallBox.innerHTML = `<h3>${selectedCity} 無資料</h3>`;
             return;
         }
 
         // 產生表格 HTML
         let html = `
-            <h4>${selectedCity} 雨量資料</h4>
+            <h3>${selectedCity} 雨量資料</h3>
             <table class="rainfall_table">
                 <thead>
                     <tr>

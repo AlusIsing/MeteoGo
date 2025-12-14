@@ -5,7 +5,7 @@
 from .utils.env import *
 from .CWA import *
 
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, jsonify
 
 app = Flask(__name__)
 
@@ -36,7 +36,7 @@ def rainfull_handler():
 def rainfall_json():
     args_dict = request.args.to_dict()
     data = rainfall_api.GetData(args_dict)
-    return
+    return jsonify(data)
 
 if __name__ == "__main__":
     app.run(host=HOST, port=PORT, debug=DEBUG)
