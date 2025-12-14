@@ -112,7 +112,7 @@ class WeatherForecastAPI(API):
                 if not target_loc and location_list:
                     target_loc = location_list[0]
             else:
-                # F-C0032: location_list 包含全台所有縣市
+                # F-C0032: location_list 包含全臺所有縣市
                 # 需找到對應 city_name
                 target_loc = next((x for x in location_list if x["locationName"] == city_name), None)
 

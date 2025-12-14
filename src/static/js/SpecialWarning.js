@@ -20,26 +20,26 @@ const banners = {
 };
     // svg color overlay segments
 const svg_colors = {
-    white: "fill:rgba(255, 255, 255, 1);",
-    yellow: "fill:rgba(255, 224, 45, 1);",
-    orange: "fill:rgba(255, 161, 19, 1);",
-    red: "fill:rgba(255, 51, 0, 1);",
-    purple: "fill:rgba(195, 0, 255, 1);",
-    blue: "fill:rgba(104, 215, 255, 1);",
-    green: "fill:rgba(185, 255, 99, 1);"
+    white: "rgba(255, 255, 255, 1)",
+    yellow: "rgba(255, 224, 45, 1)",
+    orange: "rgba(255, 161, 19, 1)",
+    red: "rgba(235, 47, 0, 1)",
+    purple: "rgba(195, 0, 255, 1)",
+    blue: "rgba(104, 215, 255, 1)",
+    green: "rgba(185, 255, 99, 1)"
 }
     //svg path class
 const svg_pth = {
-    台北市: "taipei",
+    臺北市: "taipei",
     新北市: "new_taipei",
     桃園市: "taoyuan",
-    台中市: "taichung",
+    臺中市: "taichung",
     高雄市: "kaohsiung",
     基隆市: "keelung",
     新竹市: "hsinchu_city",
     嘉義市: "chiayi_city",
     新竹縣: "hsinchu_county",
-    苗栗縣: "miaopli",
+    苗栗縣: "miaoli",
     彰化縣: "changhwa",
     南投縣: "nantou",
     雲林縣: "yunlin",
@@ -47,10 +47,11 @@ const svg_pth = {
     屏東縣: "pintung",
     宜蘭縣: "yilan",
     花蓮縣: "haulian",
-    台東縣: "taitung",
+    臺東縣: "taitung",
     澎湖縣: "penghu",
     金門縣: "kinmen",
-    連江縣: "matsu"
+    連江縣: "matzu",
+    //translate parts 2: merge regions in same county.
 }
     // defined font color
 const font_colors = {
@@ -82,6 +83,28 @@ async function loadWarningData() {
     } catch (e) {
         console.error("Failed to fetch warning data:", e);
     }
+}
+
+function initSvgMap() {
+    const svgObject = document.getElementById("twmap");
+
+    if (svgObject.contentDocument) {
+        svgMap = svgObject.contentDocument;
+        console.log("SVG already loaded");
+    } else {
+        svgObject.addEventListener("load", () => {
+            svgMap = svgObject.contentDocument;
+            console.log("SVG loaded");
+        });
+    }
+}
+
+function resetMap() {
+    if (!svgMap) return;
+
+    svgMap.querySelectorAll("path.w0-4").forEach(p => {
+        p.style.fill = svg_colors.white;
+    });
 }
 
 function init() {
@@ -136,8 +159,9 @@ function getBanner() {
 
 function onTypeSelected(selectedValue) {
     let counties = [];
-
-    console.log("Selected type:", selectedValue);
+    //console.log("Selected type:", selectedValue);
+    resetMap();
+    colorTheMap(selectedValue);
     if (selectedValue === "--全部--") {
         for (const warn in Type_data) {
             if (warn === "last_updated_time") continue;
@@ -228,27 +252,76 @@ function onCountySelected(selectedValue) {
 }
 
 function colorTheMap(warning) {
+    function county_translate(county = ""){
+        if (county.includes("山區")) {
+            county.replaceAll("山區", "");
+            return county;
+        } else if (county === "基隆北海岸") {
+            return "基隆市";
+        } else if (county === "恆春半島") {
+            return "屏東縣";
+        } else if (county === "蘭嶼綠島") {
+            return "臺東縣";
+        } else if (county === "金門地區") {
+            return "金門縣";
+        } else if (county === "馬祖地區") {
+            return "連江縣";
+        }
+        return county;
+    }
     switch (warning) {
         case "颱風":
-            for (const county in Type_data["颱風"]["affected_locations"]) {
-                `${svg_pth[county]}${svg_colors["red"]}`
+            if (!("颱風" in Type_data)) break;
+            for (const county of Type_data["颱風"]["affected_locations"]) {
+                svgMap.getElementById(svg_pth[county_translate(county)]).style.fill = svg_colors["red"];
             }
             break;
         case "豪大雨":
-            for (const county in Type_data["超大豪雨"]["affected_locations"]) {
-                `${svg_pth[county]}${svg_colors["purple"]}`
+            if ("大雨" in Type_data) {
+                for (const county of Type_data["大雨"]["affected_locations"]) {
+                    svgMap.getElementById(svg_pth[county_translate(county)]).style.fill = svg_colors["yellow"];
+                }
             }
-            for (const county in Type_data["大豪雨"]["affected_locations"]) {
-                `${svg_pth[county]}${svg_colors["red"]}`
+            if ("豪雨" in Type_data) {
+                for (const county of Type_data["豪雨"]["affected_locations"]) {
+                    svgMap.getElementById(svg_pth[county_translate(county)]).style.fill = svg_colors["orange"];
+                }
             }
-            for (const county in Type_data["豪雨"]["affected_locations"]) {
-                `${svg_pth[county]}${svg_colors["orange"]}`
+            if ("大豪雨" in Type_data) {
+                for (const county of Type_data["大豪雨"]["affected_locations"]) {
+                    svgMap.getElementById(svg_pth[county_translate(county)]).style.fill = svg_colors["red"];
+                }
             }
-            for (const county in Type_data["大雨"]["affected_locations"]) {
-                `${svg_pth[county]}${svg_colors["yellow"]}`
+            if ("超大豪雨" in Type_data) {
+                for (const county of Type_data["超大豪雨"]["affected_locations"]) {
+                    svgMap.getElementById(svg_pth[county_translate(county)]).style.fill = svg_colors["purple"];
+                }
             }
-        case "大豪雨":
-        case "豪雨":
+            break;
+        case "陸上強風":
+            if (!("陸上強風" in Type_data)) break;
+            for (const county of Type_data["陸上強風"]["affected_locations"]) {
+                console.log("county:", county_translate(county));
+                svgMap.getElementById(svg_pth[county_translate(county)]).style.fill = svg_colors["yellow"];
+            }
+            break;
+        case "濃霧":
+            if (!("濃霧" in Type_data)) break;
+            for (const county of Type_data["濃霧"]["affected_locations"]) {
+                svgMap.getElementById(svg_pth[county_translate(county)]).style.fill = svg_colors["green"];
+            }
+            break;   
+        case "--全部--":
+            for (const warn of Object.keys(Type_data)) {
+                if (warn === "last_updated_time") continue;
+                for (const county of Type_data[warn]["affected_locations"]) {
+                svgMap.getElementById(svg_pth[county_translate(county)]).style.fill = svg_colors["red"];
+                }
+            }
+            break;
+        default:
+            resetMap();
+            break;
     }
 }
 
@@ -266,6 +339,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     //load json data inside
     await loadWarningData();
+    initSvgMap();
     console.log("Data loaded", Type_data);
     //--func. always done on load (e.g. initdata & banner)--
     init();

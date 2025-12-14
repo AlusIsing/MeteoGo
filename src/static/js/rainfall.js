@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /**
      * selectedRegion: 目前選擇的區域 key (如 'north')
-     * selectedCity: 目前選擇的縣市名稱 (如 '台北市')
+     * selectedCity: 目前選擇的縣市名稱 (如 '臺北市')
      * rainfallData: 由 rainfall.json 取得的所有測站雨量資料
      */
     let selectedRegion = null;
