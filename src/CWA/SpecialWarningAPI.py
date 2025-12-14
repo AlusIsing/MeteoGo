@@ -16,14 +16,14 @@ class SpecialWarningAPI_error(Exception):
 class SpecialWarningAPI(API):
 
     def __init__(self):
-        self.last_updated_time = datetime.datetime.now(tz=datetime.timezone(datetime.timedelta(hours=8))) - datetime.timedelta(days = 1000)
-        if not os.path.exists("./temp/"):
-            os.makedirs("./temp/")
-        if not os.path.exists("./temp/SpecialWarning_county.json"):
-            with open("./temp/SpecialWarning_county.json", "w", encoding="utf-8"):
+        self.last_updated_time = datetime.datetime.now(tz=datetime.timezone(datetime.timedelta(hours=8))) - datetime.timedelta(hours=24)
+        if not os.path.exists("./src/static/json/"):
+            os.makedirs("./src/static/json/")
+        if not os.path.exists("./src/static/json/SpecialWarning_county.json"):
+            with open("./src/static/json/SpecialWarning_county.json", "w", encoding="utf-8"):
                     pass
-        if not os.path.exists("./temp/SpecialWarning_type.json"):
-            with open("./temp/SpecialWarning_type.json", "w", encoding="utf-8"):
+        if not os.path.exists("./src/static/json/SpecialWarning_type.json"):
+            with open("./src/static/json/SpecialWarning_type.json", "w", encoding="utf-8"):
                     pass
         pass
     
@@ -39,9 +39,9 @@ class SpecialWarningAPI(API):
 
         if ignoreTimeCheck:
             self.__updateJson(parameters)
-        elif (self.last_updated_time >= datetime.datetime.now(tz=datetime.timezone(datetime.timedelta(hours=8))) + datetime.timedelta(minutes=60) 
-            or not os.path.getsize("./temp/SpecialWarning_county.json") > 0
-            or not os.path.getsize("./temp/SpecialWarning_type.json") > 0):
+        elif (self.last_updated_time <= datetime.datetime.now(tz=datetime.timezone(datetime.timedelta(hours=8))) - datetime.timedelta(minutes=60) 
+            or not os.path.getsize("./src/static/json/SpecialWarning_county.json") > 0
+            or not os.path.getsize("./src/static/json/SpecialWarning_type.json") > 0):
             self.last_updated_time = datetime.datetime.now(tz=datetime.timezone(datetime.timedelta(hours=8)))
             self.__updateJson(parameters)
 
@@ -53,7 +53,7 @@ class SpecialWarningAPI(API):
     def __DataProcessing(self, parameters: dict) -> dict:
         data = {}
         if parameters.get("sort_by") == "county":
-            with open("./temp/SpecialWarning_county.json", "r", encoding="utf-8") as f:
+            with open("./src/static/json/SpecialWarning_county.json", "r", encoding="utf-8") as f:
                 file_data = json.load(f)
             loc = parameters.get("location_name", "嘉義縣")
             for hazard in file_data[loc]:
@@ -63,7 +63,7 @@ class SpecialWarningAPI(API):
             data["last_updated_time"] = file_data["last_updated_time"]
             return data
         elif parameters.get("sort_by") == "type":
-                with open("./temp/SpecialWarning_type.json", "r", encoding="utf-8") as f:
+                with open("./src/static/json/SpecialWarning_type.json", "r", encoding="utf-8") as f:
                     file_data = json.load(f)
                 haz = parameters.get("warning_type", "")
                 data["warning_type"] = haz
@@ -87,8 +87,8 @@ class SpecialWarningAPI(API):
             print("Special Warning API error: ", e)
             print("Using existing Special Warning data.")
         else:
-            if os.path.exists("./temp/SpecialWarning_county.json"):
-                with open("./temp/SpecialWarning_county.json", "w", encoding="utf-8") as f:
+            if os.path.exists("./src/static/json/SpecialWarning_county.json"):
+                with open("./src/static/json/SpecialWarning_county.json", "w", encoding="utf-8") as f:
                     f.seek(0)
                     f.truncate(0)
         finally:
@@ -111,7 +111,7 @@ class SpecialWarningAPI(API):
                     "endTime": valid.get("endTime")
                 }
         result["last_updated_time"] = self.last_updated_time.strftime("%Y-%m-%d %H:%M:%S")
-        with open("./temp/SpecialWarning_county.json", "w", encoding="utf-8") as f:
+        with open("./src/static/json/SpecialWarning_county.json", "w", encoding="utf-8") as f:
             json.dump(result, f, ensure_ascii=False, indent=4)
         
         #generate SpecialWarning_type.json
@@ -125,8 +125,8 @@ class SpecialWarningAPI(API):
             print("Special Warning API error: ", e)
             print("Using existing Special Warning data.")
         else:
-            if os.path.exists("./temp/SpecialWarning_type.json"):
-                with open("./temp/SpecialWarning_type.json", "w", encoding="utf-8") as f:
+            if os.path.exists("/temp/SpecialWarning_type.json"):
+                with open("./src/static/json/SpecialWarning_type.json", "w", encoding="utf-8") as f:
                     f.seek(0)
                     f.truncate(0)
         finally:
@@ -143,7 +143,7 @@ class SpecialWarningAPI(API):
             result[name]["affected_locations"] = loc
         
         result["last_updated_time"] = self.last_updated_time.strftime("%Y-%m-%d %H:%M:%S")
-        with open("./temp/SpecialWarning_type.json", "w", encoding="utf-8") as f:
+        with open("./src/static/json/SpecialWarning_type.json", "w", encoding="utf-8") as f:
             json.dump(result, f, ensure_ascii=False, indent=4)
         return
     

@@ -1,7 +1,5 @@
 <!DOCTYPE html>
 
-<script> src = "src/static/js/SpecialWarning.js"</script>
-
 <html>
     <head>
         <title>Meteo Go</title>
@@ -34,7 +32,9 @@
         <div class="warning_status">
             <tr>警報統整</tr>
             <div>
-                <tr>目前全台警報總數:<script>document.write(totalWarningcount)</script></tr>
+                <tr>
+                     <td>目前全台警報總數: <span id="count">N/A</span></td>
+                </tr>
             </div>
             <!-- Shows overall warning status -->
         </div>
@@ -42,7 +42,7 @@
             <tr>警報地圖</tr>
             <tr>選擇顯示警報類型</tr>
               <details class="dropdown">
-                    <summary class="dropdown_label" id = "type_selector">選擇警報</summary>
+                    <summary class="dropdown_label" id = "type_selector">--全部--</summary>
                     <div class="dropdown_list" id = "type_list">
                         <div class="dropdown_item">--全部--</div>
                         <div class="dropdown_item">颱風</div>
@@ -54,7 +54,8 @@
                         <div class="dropdown_item">濃霧</div>
                     </div>
                 </details>
-                <img class="map" src="{{ url_for('static', filename='img/warn/tw_map.svg') }}"/>
+                <object type="image/svg+xml" data="{{ url_for('static', filename='img/warn/tw_map.svg') }}", id="twmap"></object>
+                <!--img class="map" src="{{ url_for('static', filename='img/warn/tw_map.svg') }}"/!-->
             
         </div>
         <div class="warning_region">
@@ -108,4 +109,5 @@
         </div>
     </div>
     </body>
+    <script src = "{{ url_for('static', filename='js/SpecialWarning.js') }}"></script>
 </html>
