@@ -55,6 +55,11 @@ head, body {
       overflow-y:hidden;
     }
 }
+.warn_data{
+  width: -webkit-fill-available;
+  height: -webkit-fill-available;
+  padding: 1%;
+}
 .warning_region {
     padding: 20px;
     border-radius: 16px;
@@ -62,6 +67,12 @@ head, body {
     font-size: 3vh;
     margin-top: 1vh;
     background: rgba(255,255,255,0.9);
+}
+
+.region_warning_info{
+  width: -webkit-fill-available;
+  height: -webkit-fill-available;
+  padding: 1%;
 }
 
 /*Below are dropdown styles referenced from rainfall.css. Credits: @Kelvin*/

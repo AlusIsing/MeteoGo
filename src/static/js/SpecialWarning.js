@@ -26,6 +26,7 @@ const svg_colors = {
     red: "fill:rgba(255, 51, 0, 1);",
     purple: "fill:rgba(195, 0, 255, 1);",
     blue: "fill:rgba(104, 215, 255, 1);",
+    green: "fill:rgba(185, 255, 99, 1);"
 }
     //svg path class
 const svg_pth = {
@@ -53,13 +54,14 @@ const svg_pth = {
 }
     // defined font color
 const font_colors = {
-    black: "rgba(32, 32, 32, 1);",
-    white: "rgba(255,255,255,1);",
-    yellow: "rgba(227, 187, 26, 1);",
-    orange: "rgba(255, 140, 0, 1);",
-    red: "rgba(236, 0, 0, 1);",
-    purple: "rgba(185, 0, 242, 1);",
-    blue: "rgba(0, 171, 234, 1);"
+    black: "rgba(32, 32, 32, 1)",
+    white: "rgba(255,255,255,1)",
+    yellow: "rgba(227, 187, 26, 1)",
+    orange: "rgba(255, 140, 0, 1)",
+    red: "rgba(236, 0, 0, 1)",
+    purple: "rgba(185, 0, 242, 1)",
+    blue: "rgba(0, 171, 234, 1)",
+    green: "rgba(125, 228, 0, 1)"
 }
 // END OF DATA SEGMENTS
   
@@ -84,7 +86,7 @@ async function loadWarningData() {
 
 function init() {
     onTypeSelected("--全部--");
-    onCountySelected("台北市");
+    onCountySelected("臺北市");
 }
 
 function totalWarningcount() {
@@ -96,7 +98,6 @@ function totalWarningcount() {
     }
     document.getElementById("count").textContent = count;
 }
-
 
 function getBanner() {
     let target = "clear";
@@ -134,24 +135,121 @@ function getBanner() {
 }
 
 function onTypeSelected(selectedValue) {
+    let counties = [];
+
     console.log("Selected type:", selectedValue);
     if (selectedValue === "--全部--") {
-        
+        for (const warn in Type_data) {
+            if (warn === "last_updated_time") continue;
+            for (const county of Type_data[warn]["affected_locations"]) {
+                if (!counties.includes(county)) {
+                    counties.push(county);
+                }
+            }
+        }
+        document.getElementById("issued_time").textContent = "";
     } else {
-        if (selectedValue in Type_data) {
-            
+        if (!(selectedValue in Type_data)) {
+            document.getElementById("issued_time").textContent = "";
+        } else if (selectedValue === "豪大雨") {
+            let stromtype = ["超大豪雨", "大豪雨", "豪雨", "大雨"]
+            for (const storm of stromtype) {
+                for (const county of Type_data[storm]["affected_locations"]) {
+                    if (!counties.includes(county)) {
+                        counties.push(county);
+                    }
+                }
+                document.getElementById("issued_time").textContent = ("發布時間: " + Type_data[storm]["validTime"]["startTime"]);
+            }
         } else {
-            
+            for (const county of Type_data[selectedValue]["affected_locations"]) {
+                if (!counties.includes(county)) {
+                    counties.push(county);
+                }
+            }
+            document.getElementById("issued_time").textContent = ("發布時間: " + Type_data[selectedValue]["validTime"]["startTime"]);
         }
     }
+    const targetHtml = document.getElementById("warn_data");
+    if (counties.length == 0) {
+        targetHtml.innerHTML = "";
+        const li = document.createElement("li");
+        li.textContent = "無發布警報縣市"
+        targetHtml.appendChild(li);
+    }
+    else {
+        targetHtml.innerHTML = "";
+        for (let str of counties) {
+            const li = document.createElement("li");
+            li.textContent = str;
+            targetHtml.appendChild(li);
+        }
+    }
+    
 }
 function onCountySelected(selectedValue) {
-    console.log("Selected County:", selectedValue);
-
+    document.getElementById("sel_region").textContent = selectedValue;
+    const targetHtml = document.getElementById("warns");
+    if (Object.keys(County_data[selectedValue]).length == 0) {
+            targetHtml.innerHTML = "";
+            const li = document.createElement("li");
+            li.textContent = "無已發布警報";
+            targetHtml.appendChild(li);
+    } else {
+        targetHtml.innerHTML = "";
+        for (const warn in County_data[selectedValue]) { 
+                    const li = document.createElement("li");
+            switch (warn) {
+                case "颱風":
+                case "大豪雨":
+                    li.style.color = font_colors["red"];             
+                    break;
+                case "超大豪雨":
+                    li.style.color = font_colors["purple"];
+                    break;
+                case "豪雨":
+                    li.style.color = font_colors["orange"];
+                case "大雨":
+                case "陸上強風":
+                    li.style.color = font_colors["yellow"];
+                    break;
+                case "濃霧":
+                    li.style.color = font_colors["green"];
+                    break;
+                default:
+                    li.style.color = font_colors["red"];
+                    li.textContent = "資料異常";
+                    break;
+            }
+            li.textContent = warn;
+            targetHtml.appendChild(li);
+        }
+    }   
 }
 
 function colorTheMap(warning) {
-    
+    switch (warning) {
+        case "颱風":
+            for (const county in Type_data["颱風"]["affected_locations"]) {
+                `${svg_pth[county]}${svg_colors["red"]}`
+            }
+            break;
+        case "豪大雨":
+            for (const county in Type_data["超大豪雨"]["affected_locations"]) {
+                `${svg_pth[county]}${svg_colors["purple"]}`
+            }
+            for (const county in Type_data["大豪雨"]["affected_locations"]) {
+                `${svg_pth[county]}${svg_colors["red"]}`
+            }
+            for (const county in Type_data["豪雨"]["affected_locations"]) {
+                `${svg_pth[county]}${svg_colors["orange"]}`
+            }
+            for (const county in Type_data["大雨"]["affected_locations"]) {
+                `${svg_pth[county]}${svg_colors["yellow"]}`
+            }
+        case "大豪雨":
+        case "豪雨":
+    }
 }
 
 function UpdateTime() {
