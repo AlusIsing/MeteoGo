@@ -59,19 +59,21 @@
                 </select>
             </div>
 
-            <div class="input-group">
-                <label>預報長度</label>
-                <select id="duration-select">
-                    <option value="36h">36 小時預報</option>
-                    <option value="7d">1 週預報</option>
-                </select>
-            </div>
+            <div style="display: none;">
+                <div class="input-group">
+                    <label>預報長度</label>
+                    <select id="duration-select">
+                        <option value="36h">36 小時預報</option>
+                        <option value="7d">1 週預報</option>
+                    </select>
+                </div>
 
-            <div class="input-group">
-                <label>地區 (選填)</label>
-                <select id="district-select">
-                    <option value="">全縣市</option>
-                </select>
+                <div class="input-group">
+                    <label>地區 (選填)</label>
+                    <select id="district-select">   
+                        <option value="">全縣市</option>
+                    </select>
+                </div>
             </div>
 
             <button class="search-btn" onclick="submitQuery()">查詢天氣</button>
@@ -138,7 +140,7 @@
         // Trigger once on load to populate default (Yilan)
         window.addEventListener('load', updateDistricts);
     </script>
-    <h1>{{ data.city }} {{ data.title_duration }}天氣預報</h1>
+    
 
     {% if data.error %}
     <div style="color: red;">發生錯誤：{{ data.error }}</div>
@@ -153,6 +155,7 @@
     <div class="dashboard-container">
         {% for location in data.locations_data %}
         <div class="district-section">
+            <h1 class="content-title"">{{ data.city }} {{ data.title_duration }}天氣預報</h1>
             <h2 class="district-title">{{ location.district }}</h2>
 
             <div class="forecast-scroll-container">
