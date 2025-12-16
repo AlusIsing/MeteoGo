@@ -34,6 +34,7 @@ const svg_pth = {
     新北市: "new_taipei",
     桃園市: "taoyuan",
     臺中市: "taichung",
+    臺南市: "tainan",
     高雄市: "kaohsiung",
     基隆市: "keelung",
     新竹市: "hsinchu_city",
@@ -252,7 +253,7 @@ function onCountySelected(selectedValue) {
 }
 
 function colorTheMap(warning) {
-    function county_translate(county = ""){
+    function county_translate(county){
         if (county.includes("山區")) {
             county.replaceAll("山區", "");
             return county;
@@ -315,6 +316,7 @@ function colorTheMap(warning) {
             for (const warn of Object.keys(Type_data)) {
                 if (warn === "last_updated_time") continue;
                 for (const county of Type_data[warn]["affected_locations"]) {
+                    console.log(county);
                 svgMap.getElementById(svg_pth[county_translate(county)]).style.fill = svg_colors["red"];
                 }
             }
