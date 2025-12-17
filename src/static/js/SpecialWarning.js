@@ -119,7 +119,7 @@ function totalWarningcount() {
     document.getElementById("count").textContent = count;
 }
 
-function onTypeSelected(selectedValue) {
+function runTypeFunc(selectedValue) {
     let counties = [];
     resetMap();
     colorTheMap(selectedValue);
@@ -173,7 +173,7 @@ function onTypeSelected(selectedValue) {
     
 }
 
-function onCountySelected(selectedValue) {
+function runCountyFunc(selectedValue) {
     document.getElementById("sel_region").textContent = selectedValue;
     const targetHtml = document.getElementById("warns");
     if (Object.keys(County_data[selectedValue]).length == 0) {
@@ -302,6 +302,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     init();
     totalWarningcount();
     //getBanner();
+
+    //check droplists clicked, if so, update to what have been clicked and run correspond func.
     //--warning type selectable--
     const typeitems = Array.from(typelist.querySelectorAll(".dropdown_item"))
                        .filter(typeitem => !typeitem.hasAttribute("hidden"));
@@ -309,15 +311,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     typeitems.forEach(typeitem => {
         typeitem.addEventListener("click", () => {
             const value = typeitem.textContent.trim();
-
-            // Update label
             typelabel.textContent = value;
-
-            // Close the <details>
             typelabel.parentElement.removeAttribute("open");
-
-            // Call on selection
-            onTypeSelected(value);
+            runTypeFunc(value);
         });
     });
     //--warning region selectable--
@@ -327,15 +323,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     countyitems.forEach(countyitem => {
         countyitem.addEventListener("click", () => {
             const value = countyitem.textContent.trim();
-
-            // Update label
             countylabel.textContent = value;
-
-            // Close the <details>
             countylabel.parentElement.removeAttribute("open");
-
-            // Call on selection
-            onCountySelected(value);
+            runCountyFunc(value);
         });
     });
 });

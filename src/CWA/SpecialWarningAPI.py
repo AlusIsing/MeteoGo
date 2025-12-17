@@ -15,8 +15,8 @@ class SpecialWarningAPI_error(Exception):
 
 class SpecialWarningAPI(API):
 
-# Constructor: Creates jkson files if not exist.
-# Timer init: init to 24hrs before to ensure initial update of jsonm data.
+# Constructor: Creates json files if not exist.
+# Timer init: init to 24hrs before to ensure initial update of json data.
     def __init__(self):
         self.last_updated_time = datetime.datetime.now(tz=datetime.timezone(datetime.timedelta(hours=8))) - datetime.timedelta(hours=24)
         if not os.path.exists("./src/static/json/"):
