@@ -301,7 +301,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     //--func. always done on load (e.g. initdata & banner)--
     init();
     totalWarningcount();
-    getBanner();
+    //getBanner();
     //--warning type selectable--
     const typeitems = Array.from(typelist.querySelectorAll(".dropdown_item"))
                        .filter(typeitem => !typeitem.hasAttribute("hidden"));
