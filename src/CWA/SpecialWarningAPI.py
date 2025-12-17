@@ -37,16 +37,18 @@ class SpecialWarningAPI(API):
         ignoreTimeCheck = False # set to True for testing purpose
 
         if ignoreTimeCheck:
-            self.__updateJson()
+            status = self.__updateJson()
         elif (self.last_updated_time <= datetime.datetime.now(tz=datetime.timezone(datetime.timedelta(hours=8))) - datetime.timedelta(minutes=60) 
             or not os.path.getsize("./src/static/json/SpecialWarning_county.json") > 0
             or not os.path.getsize("./src/static/json/SpecialWarning_type.json") > 0):
             self.last_updated_time = datetime.datetime.now(tz=datetime.timezone(datetime.timedelta(hours=8)))
-            self.__updateJson()       
-        return
+            status = self.__updateJson()       
+        return {"status": status}
 
     #Update json (temp files) from API
     def __updateJson(self):
+
+        status = True
 
         #generate SpecialWarning_county.json
         result = {}
@@ -58,6 +60,7 @@ class SpecialWarningAPI(API):
         except Exception as e:
             print("Special Warning API error: ", e)
             print("Using existing Special Warning data.")
+            status = False
         else:
             if os.path.exists("./src/static/json/SpecialWarning_county.json"):
                 with open("./src/static/json/SpecialWarning_county.json", "w", encoding="utf-8") as f:
@@ -96,6 +99,7 @@ class SpecialWarningAPI(API):
         except Exception as e:
             print("Special Warning API error: ", e)
             print("Using existing Special Warning data.")
+            status = False
         else:
             if os.path.exists("/temp/SpecialWarning_type.json"):
                 with open("./src/static/json/SpecialWarning_type.json", "w", encoding="utf-8") as f:
@@ -117,7 +121,7 @@ class SpecialWarningAPI(API):
         result["last_updated_time"] = self.last_updated_time.strftime("%Y-%m-%d %H:%M:%S")
         with open("./src/static/json/SpecialWarning_type.json", "w", encoding="utf-8") as f:
             json.dump(result, f, ensure_ascii=False, indent=4)
-        return
+        return status
     
     def __del__(self):
         pass
