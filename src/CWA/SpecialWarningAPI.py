@@ -15,6 +15,8 @@ class SpecialWarningAPI_error(Exception):
 
 class SpecialWarningAPI(API):
 
+# Constructor: Creates jkson files if not exist.
+# Timer init: init to 24hrs before to ensure initial update of jsonm data.
     def __init__(self):
         self.last_updated_time = datetime.datetime.now(tz=datetime.timezone(datetime.timedelta(hours=8))) - datetime.timedelta(hours=24)
         if not os.path.exists("./src/static/json/"):
@@ -27,54 +29,24 @@ class SpecialWarningAPI(API):
                     pass
         pass
     
-    ##
-    # API callers pass parameters in dict format
-    # parameters:
-    #   sort_by:
-    # return data read in json(temp files), if file over 1 hr old, call API to get new data
-    ##
+# Get data main: call by main API, auto updates data if needed,
+# no need to pass / return parameters, as js scripts reads all data from stored json and process it.
+# Update interval: default 60 mins.
     def GetData(self, parameters: dict) -> dict:
 
         ignoreTimeCheck = False # set to True for testing purpose
 
         if ignoreTimeCheck:
-            self.__updateJson(parameters)
+            self.__updateJson()
         elif (self.last_updated_time <= datetime.datetime.now(tz=datetime.timezone(datetime.timedelta(hours=8))) - datetime.timedelta(minutes=60) 
             or not os.path.getsize("./src/static/json/SpecialWarning_county.json") > 0
             or not os.path.getsize("./src/static/json/SpecialWarning_type.json") > 0):
             self.last_updated_time = datetime.datetime.now(tz=datetime.timezone(datetime.timedelta(hours=8)))
-            self.__updateJson(parameters)
-
-        data = self.__DataProcessing(parameters)
-        
-        return data
-    
-    #Get selected data from json (temp files) according to parameters
-    def __DataProcessing(self, parameters: dict) -> dict:
-        data = {}
-        if parameters.get("sort_by") == "county":
-            with open("./src/static/json/SpecialWarning_county.json", "r", encoding="utf-8") as f:
-                file_data = json.load(f)
-            loc = parameters.get("location_name", "嘉義縣")
-            for hazard in file_data[loc]:
-                data[hazard] = {}
-                for dat in file_data[loc][hazard]:
-                    data[hazard][dat] = file_data[loc][hazard][dat]
-            data["last_updated_time"] = file_data["last_updated_time"]
-            return data
-        elif parameters.get("sort_by") == "type":
-                with open("./src/static/json/SpecialWarning_type.json", "r", encoding="utf-8") as f:
-                    file_data = json.load(f)
-                haz = parameters.get("warning_type", "")
-                data["warning_type"] = haz
-                data["valid_time"] = file_data.get(haz, {}).get("validTime", {})
-                data["affected_locations"] = file_data.get(haz, {}).get("affectedAreas", [])
-                data["last_updated_time"] = file_data["last_updated_time"]
-                return data
-        pass
+            self.__updateJson()       
+        return
 
     #Update json (temp files) from API
-    def __updateJson(self, parameters: dict):
+    def __updateJson(self):
 
         #generate SpecialWarning_county.json
         result = {}

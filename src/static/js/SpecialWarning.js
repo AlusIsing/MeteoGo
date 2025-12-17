@@ -7,7 +7,6 @@ const img_format = ["jpg", "png", "gif", "bmp", "svg"];
     // path to json
 const data_json = ["/static/json/SpecialWarning_county.json", "/static/json/SpecialWarning_type.json"];
     // path to banner img
-const base_url = "static/img/warn/" // url use for js dec
 const banners = {
     typhoon: `{{ url_for('static', filename='img/warn/typhoon.${img_format[format_selector]}') }}`,
     heavy_rain:`{{ url_for('static', filename='img/warn/heavy_rain.${img_format[format_selector]}') }}`,
@@ -28,7 +27,7 @@ const svg_colors = {
     blue: "rgba(104, 215, 255, 1)",
     green: "rgba(185, 255, 99, 1)"
 }
-    //svg path class
+    //svg path class translate table
 const svg_pth = {
     臺北市: "taipei",
     新北市: "new_taipei",
@@ -51,8 +50,7 @@ const svg_pth = {
     臺東縣: "taitung",
     澎湖縣: "penghu",
     金門縣: "kinmen",
-    連江縣: "matzu",
-    //translate parts 2: merge regions in same county.
+    連江縣: "matzu"
 }
     // defined font color
 const font_colors = {
@@ -77,9 +75,6 @@ async function loadWarningData() {
 
         Type_data = await typeRes.json();
         County_data = await countyRes.json();
-
-        //console.log("Type data:", Type_data);
-        //console.log("County data:", County_data);
 
     } catch (e) {
         console.error("Failed to fetch warning data:", e);
@@ -108,6 +103,7 @@ function resetMap() {
     });
 }
 
+// init page content display
 function init() {
     onTypeSelected("--全部--");
     onCountySelected("臺北市");
@@ -123,44 +119,8 @@ function totalWarningcount() {
     document.getElementById("count").textContent = count;
 }
 
-function getBanner() {
-    let target = "clear";
-    for (const warn of Object.keys(Type_data)) {
-        if (warn === "last_updated_time") continue;
-        switch (warn) {
-            case "颱風":
-                target = "typhoon";
-                break;
-            case "超大豪雨":
-            case "大豪雨":
-            case "豪雨":
-                if (target !== "typhoon") target = "heavy_rain";
-                break;
-            case "大雨":
-                if (!["typhoon", "heavy_rain"].includes(target)) {
-                    target = "rain";
-                }
-                break;
-            case "陸上強風":
-                if (!["typhoon", "heavy_rain", "rain"].includes(target)) {
-                    target = "wind";
-                }
-                break;
-            case "濃霧":
-                if (!["typhoon", "heavy_rain", "rain", "wind"].includes(target)) {
-                    target = "fog";
-                }
-                break;
-            default:
-                target = "clear";
-                break;
-         }
-    }      
-}
-
 function onTypeSelected(selectedValue) {
     let counties = [];
-    //console.log("Selected type:", selectedValue);
     resetMap();
     colorTheMap(selectedValue);
     if (selectedValue === "--全部--") {
@@ -212,6 +172,7 @@ function onTypeSelected(selectedValue) {
     }
     
 }
+
 function onCountySelected(selectedValue) {
     document.getElementById("sel_region").textContent = selectedValue;
     const targetHtml = document.getElementById("warns");
@@ -316,7 +277,6 @@ function colorTheMap(warning) {
             for (const warn of Object.keys(Type_data)) {
                 if (warn === "last_updated_time") continue;
                 for (const county of Type_data[warn]["affected_locations"]) {
-                    console.log(county);
                 svgMap.getElementById(svg_pth[county_translate(county)]).style.fill = svg_colors["red"];
                 }
             }
@@ -325,10 +285,6 @@ function colorTheMap(warning) {
             resetMap();
             break;
     }
-}
-
-function UpdateTime() {
-    
 }
 
 // MAIN
@@ -342,7 +298,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     //load json data inside
     await loadWarningData();
     initSvgMap();
-    console.log("Data loaded", Type_data);
     //--func. always done on load (e.g. initdata & banner)--
     init();
     totalWarningcount();
@@ -365,7 +320,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             onTypeSelected(value);
         });
     });
-    //
     //--warning region selectable--
     const countyitems = Array.from(countylist.querySelectorAll(".dropdown_item"))
                        .filter(countyitem => !countyitem.hasAttribute("hidden"));
